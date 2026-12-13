@@ -2,6 +2,8 @@
 
 A production-ready personal engineering portfolio built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, and Lucide React.
 
+[View the live portfolio](https://kuruva-niharika-portfolio.vercel.app)
+
 ## Project Structure
 
 ```text
