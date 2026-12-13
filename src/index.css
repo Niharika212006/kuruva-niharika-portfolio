@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg-primary: #080C16;
+  --color-bg-secondary: #101827;
+  --color-surface: #111827;
+  --color-accent-primary: #60A5FA;
+  --color-accent-secondary: #A78BFA;
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+  --color-border-subtle: #243044;
+}
+
+@layer base {
+  html {
+    background-color: #080C16;
+    color: #F8FAFC;
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: #080C16;
+    color: #F8FAFC;
+    margin: 0;
+    min-height: 100svh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :where(a:any-link, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid #60A5FA;
+    outline-offset: 3px;
+  }
+}
+
+/* Visually hidden utility (stays in accessibility tree, reveals on focus for skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background: #60A5FA;
+  color: #080C16;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Subtle architectural grid backdrop */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(36, 48, 68, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 48, 68, 0.28) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Native Modal <dialog> scroll containment & backdrop */
+dialog.portfolio-modal:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 1px solid #243044;
+  background: #101827;
+  color: #F8FAFC;
+  border-radius: 1rem;
+  padding: 0;
+  max-width: min(56rem, calc(100vw - 2rem));
+  max-height: calc(100svh - 2rem);
+  width: 100%;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
+}
+
+dialog.portfolio-modal::backdrop {
+  background: rgba(8, 12, 22, 0.78);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Top-layer entry/exit transition when supported */
+@media (prefers-reduced-motion: no-preference) {
+  dialog.portfolio-modal[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 0.22s ease-out,
+      transform 0.22s ease-out,
+      display 0.22s allow-discrete,
+      overlay 0.22s allow-discrete;
+  }
+
+  @starting-style {
+    dialog.portfolio-modal[open] {
+      opacity: 0;
+      transform: translateY(8px) scale(0.985);
+    }
+  }
+}
+
+/* Mobile Navigation Drawer (<dialog> + scroll-snap swipe surface) */
+dialog.nav-drawer {
+  --drawer-width: min(20rem, 82dvw, 100dvw - 24px);
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+dialog.nav-drawer::backdrop {
+  background: #04070E;
+  opacity: calc(var(--drawer-backdrop) * 0.78);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.nav-drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--drawer-width) 100%;
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.nav-drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.nav-drawer-scroller::after {
+  content: "";
+  scroll-snap-align: end;
+  scroll-initial-target: nearest;
+}
+
+.nav-drawer-sheet {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100svh;
+  background: #0D1322;
+  color: #F8FAFC;
+  border-right: 1px solid #243044;
+  overflow-y: auto;
+  scroll-snap-align: start;
+  scrollbar-width: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  dialog.nav-drawer {
+    timeline-scope: --drawer-fade;
+    animation: fade-drawer-backdrop linear both;
+    animation-timeline: --drawer-fade;
+  }
+
+  .nav-drawer-scroller {
+    scroll-timeline: --drawer-fade x;
+  }
+
+  @property --drawer-backdrop {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+
+  @keyframes fade-drawer-backdrop {
+    0% {
+      --drawer-backdrop: 1;
+    }
+    100% {
+      --drawer-backdrop: 0;
+    }
+  }
+}
+
+/* Contact form validation after interaction */
+.field-control {
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid #243044;
+  background-color: #0B1120;
+  color: #F8FAFC;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.field-control::placeholder {
+  color: #64748B;
+}
+
+.field-control:focus {
+  border-color: #60A5FA;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+  outline: none;
+}
+
+.field-error-msg {
+  display: none;
+  margin-top: 0.375rem;
+  font-size: 0.8125rem;
+  color: #FCA5A5;
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #F87171;
+  background-color: rgba(127, 29, 29, 0.16);
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) + .field-error-msg {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.field-control:is(:user-valid, .user-valid-fallback) {
+  border-color: rgba(52, 211, 153, 0.55);
+}
+
+/* Defer layout & rendering cost for off-screen sections */
+#about,
+#experience,
+#projects,
+#skills,
+#education,
+#achievements,
+#contact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
+/* Flow pulse animation along architecture connectors (respects reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .pipeline-pulse {
+    animation: pipeline-shimmer 2.8s ease-in-out infinite;
+  }
+
+  @keyframes pipeline-shimmer {
+    0%, 100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
