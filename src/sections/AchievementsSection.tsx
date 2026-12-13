@@ -10,6 +10,9 @@ export function AchievementsSection({ onPreviewCertificate }: AchievementsSectio
   const hackathon = portfolioData.achievements.items.find(
     (item) => item.kind === 'hackathon'
   );
+  const achievements = portfolioData.achievements.items.filter(
+    (item) => item.kind === 'achievement'
+  );
   const certifications = portfolioData.achievements.items.filter(
     (item) => item.kind === 'certification'
   );
@@ -94,6 +97,36 @@ export function AchievementsSection({ onPreviewCertificate }: AchievementsSectio
               </div>
             </article>
           </Reveal>
+        )}
+
+        {/* Achievement Highlights */}
+        {achievements.length > 0 && (
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {achievements.map((achievement, index) => (
+              <Reveal key={achievement.id} delay={index * 0.04}>
+                <article className="h-full rounded-2xl border border-[#A78BFA]/25 bg-gradient-to-br from-[#15112A] to-[#111827] p-5">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#A78BFA]/15 px-2.5 py-1 font-['JetBrains_Mono'] text-xs font-semibold text-[#E9D5FF]">
+                      <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+                      {achievement.highlight}
+                    </span>
+                    <span className="font-['JetBrains_Mono'] text-[11px] text-[#94A3B8]">
+                      {achievement.date}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 font-['Space_Grotesk'] text-lg font-semibold text-[#F8FAFC]">
+                    {achievement.title}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-[#C4B5FD]">
+                    {achievement.issuer}
+                  </p>
+                  <p className="mt-3 text-xs leading-relaxed text-[#94A3B8]">
+                    {achievement.summary}
+                  </p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         )}
 
         {/* Certifications Grid */}

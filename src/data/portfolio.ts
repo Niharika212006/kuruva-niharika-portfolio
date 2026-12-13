@@ -109,7 +109,7 @@ export interface EducationItem {
 
 export interface AchievementCert {
   id: string;
-  kind: 'hackathon' | 'certification';
+  kind: 'hackathon' | 'certification' | 'achievement';
   title: string;
   issuer: string;
   date: string;
@@ -736,6 +736,36 @@ export const portfolioData = {
   achievements: {
     heading: 'Milestones Along the Way.',
     items: [
+      {
+        id: 'academic-cgpa',
+        kind: 'achievement',
+        title: 'Academic Excellence',
+        issuer: 'Kalasalingam Academy of Research and Education',
+        date: '2023–2027',
+        highlight: '9.02 / 10 CGPA',
+        summary:
+          'Maintaining a 9.02/10 CGPA while pursuing B.Tech in Computer Science and Engineering with an Artificial Intelligence and Machine Learning specialization.',
+      },
+      {
+        id: 'phytomaps-ml-impact',
+        kind: 'achievement',
+        title: 'Machine Learning Internship Impact',
+        issuer: 'Phytomaps',
+        date: 'October 2025–January 2026',
+        highlight: '92% Accuracy · 0.89 F1',
+        summary:
+          'Built a Random Forest classification pipeline across 100K+ spectral samples, reaching 92% validation accuracy and a 0.89 F1-score.',
+      },
+      {
+        id: 'careai-testing-milestone',
+        kind: 'achievement',
+        title: 'Engineering Quality Milestone',
+        issuer: 'CareAI SaaS',
+        date: '2026',
+        highlight: '260+ Pytest Tests',
+        summary:
+          'Expanded the CareAI test suite to 260+ reported Pytest tests covering API workflows, role-based access control, and safety behavior.',
+      },
       {
         id: 'innovergence-xxv',
         kind: 'hackathon',
